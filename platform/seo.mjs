@@ -4,6 +4,10 @@ import {canonicalPublicPath} from '../apps/public/assets/company-routes.mjs';
 
 const MAIN='https://hephzibahbehulah.com';
 const DOMAIN='hephzibahbehulah.com';
+const standalonePublicSites=[
+ 'https://hephzibahbehulah.hephzibahbehulah.com/',
+ 'https://hephzibahbehulahuniversity.hephzibahbehulah.com/'
+];
 const APP_HOSTS={};
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const text=value=>String(value).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|amp|quot|#39|lt|gt);/g,' ').replace(/\s+/g,' ').trim();
@@ -66,7 +70,7 @@ export function generateSeo(destination){
   fs.writeFileSync(path.join(dir,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /member\nDisallow: /api/\nDisallow: /_hb/\nSitemap: ${origin}/sitemap.xml\n`);
   fs.writeFileSync(path.join(dir,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.map(url=>`<url><loc>${escape(url)}</loc></url>`).join('')}</urlset>\n`);
  };
- writeSitemap(destination,MAIN,[...new Set([...unique.filter(url=>url.startsWith(MAIN+'/')),...productUrls])].sort());
+ writeSitemap(destination,MAIN,[...new Set([...unique.filter(url=>url.startsWith(MAIN+'/')),...productUrls,...standalonePublicSites])].sort());
  for(const [app,origin]of Object.entries(APP_HOSTS)){
   const dir=path.join(destination,'_apps',app);
   if(fs.existsSync(dir))writeSitemap(dir,origin,unique.filter(url=>url.startsWith(origin+'/')));

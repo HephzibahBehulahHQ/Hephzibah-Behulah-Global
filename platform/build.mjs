@@ -32,7 +32,7 @@ function copy(from,to,{main=false,cyberApp=false,excludeSourceLibrary=false}={})
   if(resolvedSource===destination||resolvedSource.startsWith(destination+path.sep))continue;
   if(entry.isDirectory()){copy(src,dst,{main,cyberApp,excludeSourceLibrary});continue;}
   const extension=path.extname(entry.name);
-  if(!extensions.has(extension)||main&&/^worker.*\.[cm]?js$/.test(entry.name)||!cyberApp&&['.py','.zip'].includes(extension))continue;
+  if((!extensions.has(extension)&&entry.name!=='_headers')||main&&/^worker.*\.[cm]?js$/.test(entry.name)||!cyberApp&&['.py','.zip'].includes(extension))continue;
   fs.mkdirSync(path.dirname(dst),{recursive:true});fs.copyFileSync(src,dst);
  }
 }

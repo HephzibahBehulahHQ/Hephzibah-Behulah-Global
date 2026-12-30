@@ -52,6 +52,9 @@ test('root sitemap cross-submits live catalog product pages and omits drafts and
   assert.match(sitemap,/<loc>https:\/\/adiguncabinlighting\.hephzibahbehulah\.com\/<\/loc>/);
   assert.match(sitemap,/<loc>https:\/\/adigunpowerlab\.hephzibahbehulah\.com\/<\/loc>/);
   assert.match(sitemap,/<loc>https:\/\/adigunnewproduct\.hephzibahbehulah\.com\/<\/loc>/);
+  assert.match(sitemap,/<loc>https:\/\/hephzibahbehulah\.hephzibahbehulah\.com\/<\/loc>/);
+  assert.match(sitemap,/<loc>https:\/\/hephzibahbehulahuniversity\.hephzibahbehulah\.com\/<\/loc>/);
+  assert.doesNotMatch(sitemap,/admin\.hephzibahbehulah\.com/);
   const locations=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([,url])=>url);
   assert.ok(locations.every(url=>!/(?:^|\.)admin(?:-|\.)|machinelearning|http:\/\/|example\.com|#POWERGRID/i.test(url)));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
