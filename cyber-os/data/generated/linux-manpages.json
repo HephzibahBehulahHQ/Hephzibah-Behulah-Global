@@ -1,6 +1,6 @@
 {
   "source": "Linux man-pages project",
-  "count": 2636,
+  "count": 2638,
   "records": [
     {
       "id": "linux-man-diffman-git-1",
@@ -58,6 +58,17 @@
       "verification": "source-backed"
     },
     {
+      "id": "linux-man-htmlman-1",
+      "name": "htmlman",
+      "command": "htmlman",
+      "section": "1",
+      "category": "Linux man page",
+      "summary": "Linux manual-page reference for htmlman (section 1).",
+      "source": "Linux man-pages project",
+      "sourceUrl": "https://man7.org/linux/man-pages/",
+      "verification": "source-backed"
+    },
+    {
       "id": "linux-man-iconv-1",
       "name": "iconv",
       "command": "iconv",
@@ -86,6 +97,17 @@
       "section": "1",
       "category": "Linux man page",
       "summary": "Linux manual-page reference for ldd (section 1).",
+      "source": "Linux man-pages project",
+      "sourceUrl": "https://man7.org/linux/man-pages/",
+      "verification": "source-backed"
+    },
+    {
+      "id": "linux-man-lman-1",
+      "name": "lman",
+      "command": "lman",
+      "section": "1",
+      "category": "Linux man page",
+      "summary": "Linux manual-page reference for lman (section 1).",
       "source": "Linux man-pages project",
       "sourceUrl": "https://man7.org/linux/man-pages/",
       "verification": "source-backed"
